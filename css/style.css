@@ -27,6 +27,7 @@
   /* Text */
   --text-dark:    #1e1205;
   --text-muted:   #5a4020;
+  --olive:        #5a4a28;
   /* Shadows */
   --shadow:       0 4px 20px rgba(0,0,0,0.22);
   --shadow-lg:    0 8px 36px rgba(0,0,0,0.30);
@@ -69,6 +70,7 @@ ul { list-style: none; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 .section { padding: 64px 0; }
 p { margin-bottom: 10px; }
+section[id], div[id] { scroll-margin-top: 84px; }
 p:last-child { margin-bottom: 0; }
 
 /* ===========================
@@ -263,11 +265,11 @@ p:last-child { margin-bottom: 0; }
 }
 /* Maratha flag flaps */
 .hero-badge::before, .hero-badge::after {
-  content: '⚔';
+  content: '◆';
   position: absolute;
   top: 50%; transform: translateY(-50%);
   color: var(--gold);
-  font-size: 0.7rem;
+  font-size: 0.55rem;
 }
 .hero-badge::before { left: 6px; }
 .hero-badge::after  { right: 6px; }
@@ -292,7 +294,8 @@ p:last-child { margin-bottom: 0; }
 .bilingual-hero p.mr { font-family: 'Tiro Devanagari Marathi', serif; color: #d8c8a0; font-size: 1rem; max-width: 780px; margin: 0 auto; line-height: 2; opacity: 0.9; }
 .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .btn-primary {
-  display: inline-block; padding: 13px 32px;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  padding: 13px 32px;
   background: linear-gradient(135deg, var(--saffron-dark), var(--saffron), var(--saffron-bright));
   color: #fff; font-weight: 700; font-size: 0.9rem;
   border-radius: var(--radius);
@@ -304,7 +307,8 @@ p:last-child { margin-bottom: 0; }
 }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(232,116,26,0.5); }
 .btn-outline {
-  display: inline-block; padding: 13px 32px; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  padding: 13px 32px; background: transparent;
   color: var(--gold-pale); font-weight: 700; font-size: 0.9rem;
   border-radius: var(--radius); border: 2px solid var(--gold);
   transition: background 0.2s, color 0.2s; cursor: pointer; letter-spacing: 0.03em;
@@ -317,7 +321,7 @@ p:last-child { margin-bottom: 0; }
 .stats-banner {
   background:
     linear-gradient(90deg, var(--maroon) 0%, var(--saffron-dark) 30%, var(--saffron) 50%, var(--saffron-dark) 70%, var(--maroon) 100%);
-  display: flex; justify-content: center; flex-wrap: wrap;
+  display: grid; grid-template-columns: repeat(4, 1fr); align-items: stretch;
   border-top: 3px solid var(--gold-light);
   border-bottom: 3px solid var(--gold-light);
   position: relative;
@@ -336,8 +340,9 @@ p:last-child { margin-bottom: 0; }
   background: repeating-linear-gradient(90deg, var(--gold-pale) 0px, var(--gold-pale) 6px, transparent 6px, transparent 12px);
 }
 .stat-item {
-  flex: 1; min-width: 160px; text-align: center;
-  padding: 24px 16px;
+  min-width: 0; text-align: center;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 26px 16px;
   border-right: 1px solid rgba(255,255,255,0.2);
   color: #fff;
   transition: background 0.2s;
@@ -360,6 +365,7 @@ p:last-child { margin-bottom: 0; }
 .section-title {
   font-family: 'Tiro Devanagari Marathi', serif;
   font-size: clamp(1.4rem, 2.8vw, 2rem);
+  line-height: 1.35;
   color: var(--saffron);
   text-align: center;
   margin-bottom: 36px;
@@ -448,11 +454,13 @@ p:last-child { margin-bottom: 0; }
 }
 /* Subtle fort corner stamp */
 .mv-card::after {
-  content: '🏰';
+  content: '॥';
+  font-family: 'Tiro Devanagari Marathi', serif;
   position: absolute;
   bottom: 14px; right: 16px;
-  font-size: 1.4rem;
-  opacity: 0.06;
+  font-size: 2.2rem;
+  line-height: 1;
+  opacity: 0.07;
   pointer-events: none;
 }
 .mv-icon { font-size: 2.2rem; margin-bottom: 16px; }
@@ -497,6 +505,9 @@ p:last-child { margin-bottom: 0; }
   transition: transform 0.25s, box-shadow 0.25s;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 /* Stone block texture inside card top-right */
 .activity-card::before {
@@ -509,9 +520,29 @@ p:last-child { margin-bottom: 0; }
 }
 .activity-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 .activity-card.highlight-card {
+  grid-column: 1 / -1;
   border-top-color: var(--gold);
-  background: linear-gradient(160deg, #fdfaf2, #fff9ee);
+  background: linear-gradient(135deg, #fffdf7 0%, #fff6e4 100%);
+  display: grid;
+  grid-template-columns: 52px 1fr 1fr;
+  gap: 6px 26px;
+  align-items: start;
+  padding: 30px 28px;
 }
+.activity-card.highlight-card .act-icon {
+  grid-row: 1 / span 2;
+  margin: 2px 0 0;
+  font-size: 2.1rem;
+}
+.activity-card.highlight-card h4 {
+  grid-column: 2 / -1;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+.activity-card.highlight-card p.en { grid-column: 2; margin-bottom: 0; line-height: 1.8; }
+.activity-card.highlight-card p.mr { grid-column: 3; margin-bottom: 0; }
+.activity-card p.en { line-height: 1.75; }
+.activity-card p.mr { margin-top: 2px; }
 .act-icon { font-size: 2rem; margin-bottom: 12px; }
 .activity-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--text-dark); margin-bottom: 12px; line-height: 1.4; }
 .activity-card h4 span { display: block; font-family: 'Tiro Devanagari Marathi', serif; font-weight: 400; font-size: 0.85rem; color: var(--saffron); margin-top: 3px; }
@@ -550,19 +581,23 @@ p:last-child { margin-bottom: 0; }
     repeating-linear-gradient(0deg, transparent 0px, transparent 39px, rgba(201,151,30,0.05) 39px, rgba(201,151,30,0.05) 40px);
   pointer-events: none;
 }
-.achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; position: relative; z-index: 1; }
+.achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; z-index: 1; align-items: stretch; }
 .achievement-item {
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(201,151,30,0.3);
   border-top: 3px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 28px 20px;
+  padding: 30px 22px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
   transition: background 0.25s, transform 0.25s;
 }
 .achievement-item:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
 .ach-icon { font-size: 2rem; margin-bottom: 12px; }
-.achievement-item p.en { color: #f0e8d0; font-size: 0.88rem; margin-bottom: 8px; }
+.achievement-item p.en { color: #f0e8d0; font-size: 0.88rem; line-height: 1.75; margin-bottom: 8px; }
 .achievement-item p.mr { font-family: 'Tiro Devanagari Marathi', serif; color: #d4b86a; font-size: 0.9rem; line-height: 1.9; margin-bottom: 0; }
 
 /* ===========================
@@ -577,6 +612,9 @@ p:last-child { margin-bottom: 0; }
   overflow: hidden;
   border: 1px solid var(--cream-stone);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 /* Gold medallion border top */
 .leader-card::before {
@@ -612,7 +650,7 @@ p:last-child { margin-bottom: 0; }
 .leader-info { position: relative; z-index: 1; }
 .leader-info h4 { font-size: 0.72rem; color: var(--gold-pale); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 2px; }
 .leader-info h3 { font-family: 'Tiro Devanagari Marathi', serif; font-size: 0.88rem; color: #e8dfc0; font-weight: 400; }
-.leader-message { padding: 20px 24px; }
+.leader-message { padding: 20px 24px; flex: 1; }
 .msg-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
 .msg-tab {
   padding: 4px 14px; border-radius: 2px; font-size: 0.72rem; font-weight: 600;
@@ -630,21 +668,69 @@ p:last-child { margin-bottom: 0; }
 =========================== */
 .why-section {
   background: var(--cream-dark);
+  border-top: 1px solid var(--cream-stone);
 }
-.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.why-intro {
+  max-width: 840px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+.why-intro .en {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+.why-intro .mr {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.95;
+  margin: 0;
+}
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
 .why-item {
   background: var(--white);
   border-radius: var(--radius-lg);
-  padding: 24px 20px;
+  padding: 26px 24px;
   box-shadow: var(--shadow);
-  display: flex; gap: 14px; align-items: flex-start;
-  border-bottom: 4px solid var(--gold);
-  border-top: 1px solid var(--cream-stone);
-  transition: transform 0.2s;
+  display: flex; gap: 18px; align-items: flex-start;
+  border-top: 4px solid var(--saffron);
+  border-bottom: 1px solid var(--cream-stone);
+  transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;
 }
-.why-item:hover { transform: translateY(-3px); }
-.why-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
-.why-item p.en { font-size: 0.88rem; color: var(--text-dark); margin-bottom: 6px; }
+.why-item > .why-body { flex: 1; min-width: 0; }
+.why-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.why-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--cream-stone);
+  color: var(--saffron);
+  font-size: 1.35rem;
+}
+.why-title {
+  font-family: 'Tiro Devanagari Marathi', serif;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--cream-stone);
+}
+.why-title span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--saffron-dark);
+  margin-top: 2px;
+}
+.why-item p.en { font-size: 0.88rem; color: var(--text-dark); line-height: 1.75; margin-bottom: 8px; }
 .why-item p.mr { font-family: 'Tiro Devanagari Marathi', serif; font-size: 0.9rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 0; }
 
 /* ===========================
@@ -832,9 +918,10 @@ p:last-child { margin-bottom: 0; }
 .initiative-card {
   background: var(--white); border-top: 4px solid var(--saffron); padding: 26px 24px;
   box-shadow: var(--shadow); border-radius: var(--radius); text-align: left;
+  display: flex; flex-direction: column; height: 100%;
 }
 .initiative-icon { font-size: 2rem; margin-bottom: 12px; }
-.initiative-card h3 { color: var(--maroon); font-family: 'Tiro Devanagari Marathi', serif; font-size: 1.05rem; line-height: 1.5; margin-bottom: 12px; }
+.initiative-card h3 { color: var(--maroon); font-family: 'Tiro Devanagari Marathi', serif; font-size: 1.05rem; line-height: 1.5; margin-bottom: 12px; min-height: 3em; }
 .initiative-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; }
 .initiative-card p.mr { font-family: 'Tiro Devanagari Marathi', serif; }
 
@@ -1044,9 +1131,28 @@ p:last-child { margin-bottom: 0; }
   flex-shrink: 0;
 }
 .culture-band-item::before {
-  content: '⚔ ';
+  content: '◆ ';
   color: var(--saffron);
 }
+
+
+/* ===========================
+   FONT AWESOME ICON ALIGNMENT
+=========================== */
+.mv-icon i,
+.act-icon i,
+.ach-icon i,
+.initiative-icon i {
+  display: inline-block;
+  line-height: 1;
+}
+.mv-icon i { color: var(--saffron); font-size: 2rem; }
+.act-icon i { color: var(--saffron); font-size: 1.75rem; }
+.ach-icon i { color: var(--gold-light); font-size: 1.85rem; }
+.initiative-icon i { color: var(--saffron); font-size: 1.8rem; }
+.activity-card.highlight-card .act-icon i { font-size: 1.8rem; }
+.bank-details h3 i,
+.upi-donate h3 i { color: var(--gold-light); margin-right: 8px; font-size: 0.95em; }
 
 /* ===========================
    RESPONSIVE
@@ -1056,6 +1162,7 @@ p:last-child { margin-bottom: 0; }
   .leadership-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .masonry-gallery { column-count: 3; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .hero-section { min-height: 70vh; padding: 72px 16px 90px; }
@@ -1081,11 +1188,28 @@ p:last-child { margin-bottom: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   .masonry-gallery { column-count: 2; }
   .initiatives-grid { grid-template-columns: 1fr; }
-  .stat-item { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .initiative-card h3 { min-height: 0; }
+  .stats-banner { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-right: 1px solid rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.2); }
+  .stat-item:nth-child(2n) { border-right: none; }
+  .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+  .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .activity-card.highlight-card { grid-template-columns: 40px 1fr; }
+  .activity-card.highlight-card .act-icon { grid-row: 1 / span 3; }
+  .activity-card.highlight-card h4,
+  .activity-card.highlight-card p.en,
+  .activity-card.highlight-card p.mr { grid-column: 2; }
   .cta-box { padding: 32px 20px; }
 }
 @media (max-width: 480px) {
   .footer-grid { grid-template-columns: 1fr; }
   .masonry-gallery { column-count: 1; }
-  .stat-item { min-width: 50%; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .achievement-item { min-height: 0; }
+  .activity-card.highlight-card { grid-template-columns: 1fr; }
+  .activity-card.highlight-card .act-icon { grid-row: auto; }
+  .activity-card.highlight-card h4,
+  .activity-card.highlight-card p.en,
+  .activity-card.highlight-card p.mr { grid-column: 1; }
 }
