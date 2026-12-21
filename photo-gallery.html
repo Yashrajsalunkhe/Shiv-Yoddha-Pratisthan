@@ -11,10 +11,21 @@
     .masonry-item { position: relative; }
     .masonry-item .item-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #e8d890; font-size: 0.74rem; padding: 20px 8px 7px; opacity: 0; transition: opacity 0.3s; }
     .masonry-item:hover .item-label { opacity: 1; }
+    .gallery-total { text-align: center; color: #8a6a2f; font-size: 0.82rem; letter-spacing: 0.05em; margin: 0 0 34px; }
+    .gallery-section { margin-bottom: 48px; }
+    .gallery-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid rgba(201,151,30,0.35); padding-bottom: 10px; margin-bottom: 16px; }
+    .gallery-section-head h3 { font-family: 'Tiro Devanagari Marathi', serif; color: var(--maroon); font-size: 1.28rem; line-height: 1.35; margin: 0; }
+    .gallery-section-head h3 span { display: block; font-family: 'Cinzel', serif; font-size: 0.76rem; letter-spacing: 0.08em; color: #8a6a2f; margin-top: 3px; text-transform: uppercase; }
+    .gallery-count { font-size: 0.76rem; color: #8a6a2f; background: rgba(201,151,30,0.12); border: 1px solid rgba(201,151,30,0.35); padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+    body.gallery-page .page-content { max-width: 1360px; }
+    @media (max-width: 600px) {
+      .gallery-section-head { align-items: flex-start; }
+      .gallery-section-head h3 { font-size: 1.1rem; }
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 </head>
-<body>
+<body class="gallery-page">
 <div class="top-banner">
   <div class="banner-logo"><img src="images/logo-left.png" alt="Logo" onerror="this.style.display='none'" /></div>
   <div class="banner-title">
@@ -47,328 +58,644 @@
 
   <div class="gallery-filters">
     <button class="filter-btn active" data-filter="all">सर्व | All</button>
-    <button class="filter-btn" data-filter="events">कार्यक्रम | Events</button>
-    <button class="filter-btn" data-filter="health">आरोग्य शिबिर | Health Camp</button>
-    <button class="filter-btn" data-filter="blood">रक्तदान | Blood Donation</button>
+    <button class="filter-btn" data-filter="shibir1">आरोग्य शिबिर १.०</button>
+    <button class="filter-btn" data-filter="shibir2">आरोग्य शिबिर २.०</button>
+    <button class="filter-btn" data-filter="shibir3">आरोग्य शिबिर ३.०</button>
     <button class="filter-btn" data-filter="cataract">मोतीबिंदू | Cataract</button>
-    <button class="filter-btn" data-filter="divyang">दिव्यांग उपक्रम | Divyang</button>
+    <button class="filter-btn" data-filter="divyang">दिव्यांग सहाय्य | Divyang</button>
+    <button class="filter-btn" data-filter="social">सामाजिक उपक्रम | Social Welfare</button>
+    <button class="filter-btn" data-filter="news">बातम्या | News</button>
+    <button class="filter-btn" data-filter="shivtirth">शिवतीर्थ | Shivtirth</button>
+    <button class="filter-btn" data-filter="sports">क्रीडा | Sports</button>
     <button class="filter-btn" data-filter="education">शिक्षण | Education</button>
+    <button class="filter-btn" data-filter="other">इतर | Other</button>
   </div>
 
-  <div class="masonry-gallery" id="masonryGallery">
-    <!-- नवीन उपक्रम छायाचित्रे -->
-    <div class="masonry-item" data-category="events">
-      <img src="new%20images/WhatsApp%20Image%202026-10-07%20at%205.13.05%20PM.jpeg" alt="नवीन सामाजिक उपक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">नवीन सामाजिक उपक्रम | Recent Initiative</div>
+  <p class="gallery-total">एकूण १०५ छायाचित्रे | 105 photos across 11 events &amp; occasions</p>
+
+  <section class="gallery-section" data-section="shibir1">
+    <div class="gallery-section-head">
+      <h3>आरोग्य शिबिर १.०<span>Free Health Camp 1.0</span></h3>
+      <span class="gallery-count">७ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="health">
-      <img src="new%20images/WhatsApp%20Image%202026-10-07%20at%205.13.06%20PM.jpeg" alt="मोफत आरोग्य उपक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोफत आरोग्य उपक्रम | Free Health Initiative</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162175155.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र १ | Free Health Camp 1.0 — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162177076.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र २ | Free Health Camp 1.0 — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162179026.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र ३ | Free Health Camp 1.0 — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162182599.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र ४ | Free Health Camp 1.0 — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162185204.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र ५ | Free Health Camp 1.0 — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162194944.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र ६ | Free Health Camp 1.0 — Photo 6</div>
+      </div>
+      <div class="masonry-item" data-category="shibir1" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir1.O/FB_IMG_1773162198509.jpg" alt="आरोग्य शिबिर १.० | Free Health Camp 1.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर १.० — छायाचित्र ७ | Free Health Camp 1.0 — Photo 7</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="new%20images/WhatsApp%20Image%202026-10-07%20at%205.13.06%20PM%20(1).jpeg" alt="समाजसेवा कार्यक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">समाजसेवा कार्यक्रम | Community Service</div>
+  </section>
+
+  <section class="gallery-section" data-section="shibir2">
+    <div class="gallery-section-head">
+      <h3>आरोग्य शिबिर २.०<span>Free Health Camp 2.0</span></h3>
+      <span class="gallery-count">९ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="education">
-      <img src="new%20images/WhatsApp%20Image%202026-10-07%20at%205.13.07%20PM.jpeg" alt="जनजागृती व्याख्यान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">जनजागृती व्याख्यान | Awareness Lecture</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162081539.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र १ | Free Health Camp 2.0 — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162114583.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र २ | Free Health Camp 2.0 — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162117169.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ३ | Free Health Camp 2.0 — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162120894.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ४ | Free Health Camp 2.0 — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162126517.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ५ | Free Health Camp 2.0 — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162128697.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ६ | Free Health Camp 2.0 — Photo 6</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162131920.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ७ | Free Health Camp 2.0 — Photo 7</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162135198.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ८ | Free Health Camp 2.0 — Photo 8</div>
+      </div>
+      <div class="masonry-item" data-category="shibir2" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir2.0/FB_IMG_1773162138719.jpg" alt="आरोग्य शिबिर २.० | Free Health Camp 2.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर २.० — छायाचित्र ९ | Free Health Camp 2.0 — Photo 9</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="new%20images/WhatsApp%20Image%202026-10-07%20at%205.13.07%20PM%20(1).jpeg" alt="सन्मान कार्यक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">सन्मान कार्यक्रम | Felicitation</div>
+  </section>
+
+  <section class="gallery-section" data-section="shibir3">
+    <div class="gallery-section-head">
+      <h3>आरोग्य शिबिर ३.०<span>Free Health Camp 3.0</span></h3>
+      <span class="gallery-count">६ छायाचित्रे</span>
     </div>
-    <!-- शहीद कुटुंब सम्मान -->
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%20%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%81%E0%A4%82%E0%A4%AC%20samman/FB_IMG_1773162156396.jpg" alt="शहीद कुटुंब सम्मान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शहीद कुटुंब सम्मान | Martyr Family Honour</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773161963935.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र १ | Free Health Camp 3.0 — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773161969496.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र २ | Free Health Camp 3.0 — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773161992564.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र ३ | Free Health Camp 3.0 — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773161997575.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र ४ | Free Health Camp 3.0 — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773162002616.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र ५ | Free Health Camp 3.0 — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="shibir3" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Shibir3.O/FB_IMG_1773162007229.jpg" alt="आरोग्य शिबिर ३.० | Free Health Camp 3.0" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">आरोग्य शिबिर ३.० — छायाचित्र ६ | Free Health Camp 3.0 — Photo 6</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162175155.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
+  </section>
+
+  <section class="gallery-section" data-section="cataract">
+    <div class="gallery-section-head">
+      <h3>मोतीबिंदू शिबिर<span>Cataract Eye Camp</span></h3>
+      <span class="gallery-count">६ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162052525.jpg" alt="मोतीबिंदू शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोतीबिंदू शिबिर | Cataract Eye Camp</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162052525.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र १ | Cataract Eye Camp — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162059009.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र २ | Cataract Eye Camp — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162061559.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र ३ | Cataract Eye Camp — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162064751.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र ४ | Cataract Eye Camp — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162067512.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र ५ | Cataract Eye Camp — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="cataract" data-group="healthcare">
+        <img src="images/gallery/Healthcare/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162071707.jpg" alt="मोतीबिंदू शिबिर | Cataract Eye Camp" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">मोतीबिंदू शिबिर — छायाचित्र ६ | Cataract Eye Camp — Photo 6</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="divyang">
-      <img src="Shivyoddha.website/Modular%20distribution/FB_IMG_1773161891990.jpg" alt="कृत्रिम अवयव वितरण" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">कृत्रिम अवयव वितरण | Prosthetic Limb Camp</div>
+  </section>
+
+  <section class="gallery-section" data-section="divyang">
+    <div class="gallery-section-head">
+      <h3>कृत्रिम अवयव वितरण<span>Prosthetic Limb Distribution</span></h3>
+      <span class="gallery-count">५ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162198509.jpg" alt="आरोग्य तपासणी" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">आरोग्य तपासणी | Health Check-up</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="divyang" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Modular%20distribution%20%281%29/FB_IMG_1773161891990.jpg" alt="कृत्रिम अवयव वितरण | Prosthetic Limb Distribution" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">कृत्रिम अवयव वितरण — छायाचित्र १ | Prosthetic Limb Distribution — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="divyang" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Modular%20distribution%20%281%29/FB_IMG_1773161910693.jpg" alt="कृत्रिम अवयव वितरण | Prosthetic Limb Distribution" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">कृत्रिम अवयव वितरण — छायाचित्र २ | Prosthetic Limb Distribution — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="divyang" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Modular%20distribution%20%281%29/FB_IMG_1773161913715.jpg" alt="कृत्रिम अवयव वितरण | Prosthetic Limb Distribution" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">कृत्रिम अवयव वितरण — छायाचित्र ३ | Prosthetic Limb Distribution — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="divyang" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Modular%20distribution%20%281%29/FB_IMG_1773161976418.jpg" alt="कृत्रिम अवयव वितरण | Prosthetic Limb Distribution" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">कृत्रिम अवयव वितरण — छायाचित्र ४ | Prosthetic Limb Distribution — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="divyang" data-group="healthcare">
+        <img src="images/gallery/Healthcare/Modular%20distribution%20%281%29/FB_IMG_1773161989630.jpg" alt="कृत्रिम अवयव वितरण | Prosthetic Limb Distribution" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">कृत्रिम अवयव वितरण — छायाचित्र ५ | Prosthetic Limb Distribution — Photo 5</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="education">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162226181.jpg" alt="अटल टिंकरिंग लॅब" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">अटल टिंकरिंग लॅब | Atal Tinkering Lab</div>
+  </section>
+
+  <section class="gallery-section" data-section="social">
+    <div class="gallery-section-head">
+      <h3>सामाजिक उपक्रम<span>Social Welfare Events</span></h3>
+      <span class="gallery-count">८ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%20%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%81%E0%A4%82%E0%A4%AC%20samman/FB_IMG_1773162161142.jpg" alt="सम्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शहीद कुटुंब सम्मान | Honour Ceremony</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162215093.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र १ | Social Welfare Events — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162218505.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र २ | Social Welfare Events — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162220815.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ३ | Social Welfare Events — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162226181.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ४ | Social Welfare Events — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162281974.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ५ | Social Welfare Events — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162285277.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ६ | Social Welfare Events — Photo 6</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162287481.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ७ | Social Welfare Events — Photo 7</div>
+      </div>
+      <div class="masonry-item" data-category="social" data-group="social">
+        <img src="images/gallery/Social%20welfare%20events/FB_IMG_1773162291268.jpg" alt="सामाजिक उपक्रम | Social Welfare Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">सामाजिक उपक्रम — छायाचित्र ८ | Social Welfare Events — Photo 8</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162194944.jpg" alt="रक्तदान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान | Blood Donation</div>
+  </section>
+
+  <section class="gallery-section" data-section="news">
+    <div class="gallery-section-head">
+      <h3>बातम्या व प्रसिद्धी<span>News & Media</span></h3>
+      <span class="gallery-count">३४ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162059009.jpg" alt="नेत्र शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">नेत्र शिबिर | Eye Care Camp</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833842577.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १ | News & Media — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833844669.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २ | News & Media — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833846566.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३ | News & Media — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833849575.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ४ | News & Media — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833853832.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ५ | News & Media — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833858535.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ६ | News & Media — Photo 6</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833863698.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ७ | News & Media — Photo 7</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833872618.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ८ | News & Media — Photo 8</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833878216.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ९ | News & Media — Photo 9</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833882266.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १० | News & Media — Photo 10</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833892373.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ११ | News & Media — Photo 11</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833894845.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १२ | News & Media — Photo 12</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833896782.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १३ | News & Media — Photo 13</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833902234.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १४ | News & Media — Photo 14</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833952786.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १५ | News & Media — Photo 15</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833962217.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १६ | News & Media — Photo 16</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833965905.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १७ | News & Media — Photo 17</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797833975334.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १८ | News & Media — Photo 18</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834003020.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र १९ | News & Media — Photo 19</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834013343.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २० | News & Media — Photo 20</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834037742.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २१ | News & Media — Photo 21</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834047732.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २२ | News & Media — Photo 22</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834050274.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २३ | News & Media — Photo 23</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834056640.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २४ | News & Media — Photo 24</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834063015.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २५ | News & Media — Photo 25</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834073094.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २६ | News & Media — Photo 26</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834075774.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २७ | News & Media — Photo 27</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834080136.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २८ | News & Media — Photo 28</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834134532.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र २९ | News & Media — Photo 29</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834143016.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३० | News & Media — Photo 30</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/FB_IMG_1797834144943.jpg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३१ | News & Media — Photo 31</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/WhatsApp%20Image%202026-10-07%20at%205.13.13%20PM%20%281%29.jpeg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३२ | News & Media — Photo 32</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/WhatsApp%20Image%202026-10-07%20at%205.13.14%20PM%20%281%29.jpeg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३३ | News & Media — Photo 33</div>
+      </div>
+      <div class="masonry-item" data-category="news" data-group="news">
+        <img src="images/gallery/News/WhatsApp%20Image%202026-10-07%20at%205.13.15%20PM.jpeg" alt="बातम्या व प्रसिद्धी | News & Media" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">बातम्या व प्रसिद्धी — छायाचित्र ३४ | News & Media — Photo 34</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="divyang">
-      <img src="Shivyoddha.website/Modular%20distribution/FB_IMG_1773161910693.jpg" alt="कृत्रिम पाय वितरण" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">कृत्रिम पाय वितरण | Prosthetic Distribution</div>
+  </section>
+
+  <section class="gallery-section" data-section="shivtirth">
+    <div class="gallery-section-head">
+      <h3>शिवतीर्थ उंब्रज<span>Shivtirth Umbraj</span></h3>
+      <span class="gallery-count">२१ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162215093.jpg" alt="व्याख्यान कार्यक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">व्याख्यान कार्यक्रम | Guest Lecture</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/hero-monument.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १ | Shivtirth Umbraj — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-01.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र २ | Shivtirth Umbraj — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-02.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ३ | Shivtirth Umbraj — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-03.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ४ | Shivtirth Umbraj — Photo 4</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-04.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ५ | Shivtirth Umbraj — Photo 5</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-05.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ६ | Shivtirth Umbraj — Photo 6</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-06.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ७ | Shivtirth Umbraj — Photo 7</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-07.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ८ | Shivtirth Umbraj — Photo 8</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-08.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ९ | Shivtirth Umbraj — Photo 9</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-09.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १० | Shivtirth Umbraj — Photo 10</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-10.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र ११ | Shivtirth Umbraj — Photo 11</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/shivtirth-11.jpg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १२ | Shivtirth Umbraj — Photo 12</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.05%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १३ | Shivtirth Umbraj — Photo 13</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.06%20PM%20%281%29.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १४ | Shivtirth Umbraj — Photo 14</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.06%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १५ | Shivtirth Umbraj — Photo 15</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.07%20PM%20%281%29.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १६ | Shivtirth Umbraj — Photo 16</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.07%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १७ | Shivtirth Umbraj — Photo 17</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.10%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १८ | Shivtirth Umbraj — Photo 18</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.12%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र १९ | Shivtirth Umbraj — Photo 19</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.13%20PM.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र २० | Shivtirth Umbraj — Photo 20</div>
+      </div>
+      <div class="masonry-item" data-category="shivtirth" data-group="shivtirth">
+        <img src="images/gallery/Shivtirth/WhatsApp%20Image%202026-10-07%20at%205.13.15%20PM%20%281%29.jpeg" alt="शिवतीर्थ उंब्रज | Shivtirth Umbraj" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिवतीर्थ उंब्रज — छायाचित्र २१ | Shivtirth Umbraj — Photo 21</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="education">
-      <img src="Shivyoddha.website/Co%20Edu%20permission/Screenshot_20260310_231549_Instagram.jpg" alt="शिक्षण परवानगी भेट" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिक्षण परवानगी भेट | Education Permission</div>
+  </section>
+
+  <section class="gallery-section" data-section="sports">
+    <div class="gallery-section-head">
+      <h3>क्रीडा उपक्रम<span>Sports Activities</span></h3>
+      <span class="gallery-count">४ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%20%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%81%E0%A4%82%E0%A4%AC%20samman/FB_IMG_1773162164304.jpg" alt="सम्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शहीद कुटुंब सम्मान | Honour Ceremony</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="sports" data-group="sports">
+        <img src="images/gallery/Sports/WhatsApp%20Image%202026-10-07%20at%205.13.57%20PM.jpeg" alt="क्रीडा उपक्रम | Sports Activities" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">क्रीडा उपक्रम — छायाचित्र १ | Sports Activities — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="sports" data-group="sports">
+        <img src="images/gallery/Sports/WhatsApp%20Image%202026-10-07%20at%205.18.44%20PM.jpeg" alt="क्रीडा उपक्रम | Sports Activities" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">क्रीडा उपक्रम — छायाचित्र २ | Sports Activities — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="sports" data-group="sports">
+        <img src="images/gallery/Sports/WhatsApp%20Image%202026-10-07%20at%205.18.45%20PM%20%281%29.jpeg" alt="क्रीडा उपक्रम | Sports Activities" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">क्रीडा उपक्रम — छायाचित्र ३ | Sports Activities — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="sports" data-group="sports">
+        <img src="images/gallery/Sports/WhatsApp%20Image%202026-10-07%20at%205.18.45%20PM.jpeg" alt="क्रीडा उपक्रम | Sports Activities" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">क्रीडा उपक्रम — छायाचित्र ४ | Sports Activities — Photo 4</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162177076.jpg" alt="रक्तदान शिबिर सन्मान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
+  </section>
+
+  <section class="gallery-section" data-section="education">
+    <div class="gallery-section-head">
+      <h3>शिक्षण उपक्रम<span>Education Initiatives</span></h3>
+      <span class="gallery-count">१ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162061559.jpg" alt="नेत्र शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">नेत्र शिबिर | Eye Hospital Camp</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="education" data-group="education">
+        <img src="images/gallery/Education/Screenshot_20260310_231549_Instagram.jpg" alt="शिक्षण उपक्रम | Education Initiatives" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">शिक्षण उपक्रम — छायाचित्र १ | Education Initiatives — Photo 1</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="divyang">
-      <img src="Shivyoddha.website/Modular%20distribution/FB_IMG_1773161913715.jpg" alt="कृत्रिम अवयव" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">कृत्रिम अवयव | Artificial Limb Aid</div>
+  </section>
+
+  <section class="gallery-section" data-section="other">
+    <div class="gallery-section-head">
+      <h3>इतर कार्यक्रम<span>Other Events</span></h3>
+      <span class="gallery-count">४ छायाचित्रे</span>
     </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162218505.jpg" alt="सन्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">सन्मान समारंभ | Felicitation</div>
+    <div class="masonry-gallery">
+      <div class="masonry-item" data-category="other" data-group="other">
+        <img src="images/gallery/Other%20events/FB_IMG_1773162156396.jpg" alt="इतर कार्यक्रम | Other Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">इतर कार्यक्रम — छायाचित्र १ | Other Events — Photo 1</div>
+      </div>
+      <div class="masonry-item" data-category="other" data-group="other">
+        <img src="images/gallery/Other%20events/FB_IMG_1773162161142.jpg" alt="इतर कार्यक्रम | Other Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">इतर कार्यक्रम — छायाचित्र २ | Other Events — Photo 2</div>
+      </div>
+      <div class="masonry-item" data-category="other" data-group="other">
+        <img src="images/gallery/Other%20events/FB_IMG_1773162164304.jpg" alt="इतर कार्यक्रम | Other Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">इतर कार्यक्रम — छायाचित्र ३ | Other Events — Photo 3</div>
+      </div>
+      <div class="masonry-item" data-category="other" data-group="other">
+        <img src="images/gallery/Other%20events/FB_IMG_1773162166310.jpg" alt="इतर कार्यक्रम | Other Events" loading="lazy" decoding="async" />
+        <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
+        <div class="item-label">इतर कार्यक्रम — छायाचित्र ४ | Other Events — Photo 4</div>
+      </div>
     </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162120894.jpg" alt="रक्तदान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान | Blood Donation</div>
-    </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162126517.jpg" alt="मोफत आरोग्य तपासणी" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोफत आरोग्य तपासणी | Free Health Check-up</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/%E0%A4%B6%E0%A4%B9%E0%A5%80%E0%A4%A6%20%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%81%E0%A4%82%E0%A4%AC%20samman/FB_IMG_1773162166310.jpg" alt="सम्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शहीद कुटुंब सम्मान | Honour Ceremony</div>
-    </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162064751.jpg" alt="मोतीबिंदू ऑपरेशन" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोतीबिंदू ऑपरेशन | Cataract Surgery</div>
-    </div>
-    <div class="masonry-item" data-category="divyang">
-      <img src="Shivyoddha.website/Modular%20distribution/FB_IMG_1773161976418.jpg" alt="दिव्यांग सहाय्य" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">दिव्यांग सहाय्य | Divyang Support</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162220815.jpg" alt="व्याख्यान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">महाविद्यालय व्याख्यान | College Lecture</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162179026.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162281974.jpg" alt="मिठाई वितरण" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शाळा मिठाई वितरण | School Sweet Distribution</div>
-    </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162117169.jpg" alt="आरोग्य शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोफत आरोग्य शिबिर | Free Health Camp</div>
-    </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162067512.jpg" alt="मोतीबिंदू शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">मोतीबिंदू शिबिर | Cataract Camp</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162182599.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162285277.jpg" alt="मिठाई वितरण" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शाळा मिठाई वितरण | School Sweet Distribution</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Modular%20distribution/FB_IMG_1773161989630.jpg" alt="रक्तदान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान | Blood Donation</div>
-    </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162128697.jpg" alt="आरोग्य शिबिर सन्मान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">आरोग्य शिबिर | Health Camp Ceremony</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162287481.jpg" alt="शाळा कार्यक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शाळा सामाजिक कार्यक्रम | School Community Event</div>
-    </div>
-    <div class="masonry-item" data-category="cataract">
-      <img src="Shivyoddha.website/%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80%E0%A4%AC%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%82/FB_IMG_1773162071707.jpg" alt="नेत्र शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">नेत्र शिबिर | Eye Care Initiative</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir1.O/FB_IMG_1773162185204.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Social%20welfare/FB_IMG_1773162291268.jpg" alt="शाळा कार्यक्रम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शाळा सामाजिक कार्यक्रम | School Community Event</div>
-    </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162131920.jpg" alt="आरोग्य शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">आरोग्य शिबिर | Health Camp</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162081539.jpg" alt="रक्तदान प्रमाणपत्र" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान प्रमाणपत्र | Blood Camp Certificate</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773161963935.jpg" alt="सन्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">सन्मान समारंभ | Felicitation Ceremony</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162114583.jpg" alt="रक्तदान सन्मान" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदाता सन्मान | Donor Felicitation</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773161969496.jpg" alt="समुदाय सभा" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">समुदाय सभा | Community Gathering</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162135198.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773161992564.jpg" alt="दीपप्रज्वलन" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">दीपप्रज्वलन | Lamp Lighting Ceremony</div>
-    </div>
-    <div class="masonry-item" data-category="blood">
-      <img src="Shivyoddha.website/Shibir2.0/FB_IMG_1773162138719.jpg" alt="रक्तदान शिबिर" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">रक्तदान शिबिर | Blood Donation Camp</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773161997575.jpg" alt="सन्मान समारंभ" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">सन्मान समारंभ | Felicitation Ceremony</div>
-    </div>
-    <div class="masonry-item" data-category="health">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773162007229.jpg" alt="औषध व नेत्र सहाय्य" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">औषध व नेत्र सहाय्य | Medical Aid Distribution</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="Shivyoddha.website/Shibir3.O/FB_IMG_1773162002616.jpg" alt="उद्घाटन" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">उद्घाटन | Inauguration</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-01.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-02.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-03.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-04.jpg" alt="शिवतीर्थ बांधकाम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ बांधकाम | Shivtirth Construction</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-05.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-06.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-07.jpg" alt="शिवतीर्थ स्मारक" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ स्मारक | Shivtirth Monument</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-08.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-09.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-10.jpg" alt="शिवतीर्थ उंब्रज" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ उंब्रज | Shivtirth Umbraj</div>
-    </div>
-    <div class="masonry-item" data-category="events">
-      <img src="images/gallery/shivtirth-11.jpg" alt="शिवतीर्थ बांधकाम" />
-      <div class="overlay"><svg viewBox="0 0 24 24"><path d="M12 3l1.5 4.5H18l-3.75 2.73 1.5 4.5L12 12.27 8.25 14.73l1.5-4.5L6 7.5h4.5z"/></svg></div>
-      <div class="item-label">शिवतीर्थ बांधकाम | Shivtirth Construction</div>
-    </div>
-  </div>
+  </section>
 
   <p style="text-align:center; margin-top:32px; color:#5a4a28; font-size:0.88rem;">
     <i class="fa-solid fa-camera"></i> संस्थेच्या उपक्रमांचे क्षणचित्र. | Moments from Shri Shiv Yoddha Pratisthan activities.<br/>
@@ -428,17 +755,29 @@
 </footer>
 
 <script>
-  // FILTER
+  // FILTER (event / occasion wise)
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const items = document.querySelectorAll('.masonry-item');
+  const items = Array.from(document.querySelectorAll('.masonry-item'));
+  const sections = document.querySelectorAll('.gallery-section');
+
+  function applyFilter(f) {
+    items.forEach(item => {
+      const match = f === 'all' || item.dataset.category === f || item.dataset.group === f;
+      item.style.display = match ? '' : 'none';
+    });
+    sections.forEach(section => {
+      const hasVisible = Array.from(section.querySelectorAll('.masonry-item'))
+        .some(i => i.style.display !== 'none');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+  }
+
   filterBtns.forEach(btn => {
-    btn.addEventListener('click', function() {
+    btn.addEventListener('click', function () {
       filterBtns.forEach(b => b.classList.remove('active'));
       this.classList.add('active');
-      const f = this.dataset.filter;
-      items.forEach(item => {
-        item.style.display = (f === 'all' || item.dataset.category === f) ? '' : 'none';
-      });
+      applyFilter(this.dataset.filter);
+      window.scrollTo({ top: document.querySelector('.gallery-filters').offsetTop - 90, behavior: 'smooth' });
     });
   });
 
@@ -446,11 +785,10 @@
   let currentIdx = 0;
   let visibleArr = [];
   items.forEach(item => {
-    item.style.cursor = 'pointer';
-    item.addEventListener('click', function() { openLightbox(this); });
+    item.addEventListener('click', function () { openLightbox(this); });
   });
   function openLightbox(el) {
-    visibleArr = Array.from(items).filter(i => i.style.display !== 'none');
+    visibleArr = items.filter(i => i.style.display !== 'none');
     currentIdx = visibleArr.indexOf(el);
     showAt(currentIdx);
     document.getElementById('lightboxEl').classList.add('open');
@@ -458,6 +796,7 @@
   }
   function showAt(idx) {
     const el = visibleArr[idx];
+    if (!el) return;
     document.getElementById('lightboxImg').src = el.querySelector('img').src;
     document.getElementById('lightboxCaption').textContent = (el.querySelector('.item-label') || {}).textContent || '';
   }
@@ -469,11 +808,14 @@
     document.getElementById('lightboxEl').classList.remove('open');
     document.body.style.overflow = '';
   }
-  document.addEventListener('keydown', function(e) {
+  document.addEventListener('keydown', function (e) {
     if (!document.getElementById('lightboxEl').classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') lightboxNav(-1);
     if (e.key === 'ArrowRight') lightboxNav(1);
+  });
+  document.getElementById('lightboxEl').addEventListener('click', function (e) {
+    if (e.target === this) closeLightbox();
   });
 </script>
 </body>
