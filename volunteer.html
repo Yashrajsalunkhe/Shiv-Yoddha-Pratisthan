@@ -4,18 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>स्वयंसेवक | Volunteer | श्री शिव योद्धा प्रतिष्ठान, उंब्रज</title>
-  <link rel="icon" type="image/jpeg" href="images/logo.jpeg" />
-  <link rel="apple-touch-icon" href="images/logo.jpeg" />
+  <meta name="description" content="Volunteer with Shri Shiv Yoddha Pratisthan, Umbraj in Umbraj and the Karad North region." />
+  <meta name="theme-color" content="#1e1a14" />
+  <meta property="og:title" content="स्वयंसेवक | Volunteer | श्री शिव योद्धा प्रतिष्ठान, उंब्रज" />
+  <meta property="og:description" content="Volunteer with Shri Shiv Yoddha Pratisthan, Umbraj in Umbraj and the Karad North region." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://shiv-yoddha-pratisthan.vercel.app/images/logo.jpeg" />
+  <link rel="icon" type="image/jpeg" href="images/logo-256.jpg" />
+  <link rel="apple-touch-icon" href="images/logo-256.jpg" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Cinzel:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 <div class="top-banner">
   <div class="banner-title">
           <div class="banner-meta">रजि. नं.: ई-२१८९/सातारा &nbsp;|&nbsp; PAN: AAYTS3905L &nbsp;|&nbsp; Provisional 80G: AAYTS3905LF20231 &nbsp;|&nbsp; Darpan ID: MH/2024/0464571</div>
           <div class="banner-headline">
-        <div class="banner-logo"><img src="images/logo.jpeg" alt="Shri Shiv Yoddha Pratisthan Logo" /></div>
+        <div class="banner-logo"><img src="images/logo-256.jpg" alt="Shri Shiv Yoddha Pratisthan Logo" /></div>
         <h1>श्री शिव योद्धा प्रतिष्ठान, उंब्रज</h1>
       </div>
 
@@ -23,14 +32,16 @@
       <div class="banner-contact">हॉटेल माणिकशेजारी, उंब्रज, ता. कराड जि. सातारा ४१५ १०९ &nbsp;|&nbsp; मो. <a href="tel:+919881443524">९८८१४४३५२४</a> / <a href="tel:+919921637554">९९२१६३७५५४</a></div>
   </div>
 </div>
-<nav class="main-nav">
-  <ul>
+<nav class="main-nav" aria-label="मुख्य मेनू | Main menu">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i> मेनू | Menu</button>
+  <ul id="mainMenu">
     <li><a href="index.html">मुख्य पान</a></li>
     <li><a href="parichay.html">परिचय</a></li>
     <li><a href="upakram.html">उपक्रम</a></li>
     <li><a href="netrutva.html">नेतृत्व संदेश</a></li>
     <li><a href="samiti.html">समिती</a></li>
     <li><a href="photo-gallery.html">क्षणचित्रे</a></li>
+    <li><a href="volunteer.html" class="active" aria-current="page">स्वयंसेवक</a></li>
     <li><a href="donate.html">देणगी</a></li>
     <li><a href="contact.html">संपर्क</a></li>
   </ul>
@@ -47,10 +58,10 @@
     <h2 class="section-title">स्वयंसेवक नोंदणी | Volunteer Registration</h2>
     <div class="bilingual-stacked center-text" style="max-width:700px; margin:0 auto 36px;">
       <p class="en">Become a part of Shri Shiv Yoddha Pratisthan Umbraj and contribute towards building a stronger and healthier society in Umbraj surrounding villages and Karad North region. Together we can bring positive change.</p>
-      <p class="mr">श्री शिव योद्धा प्रतिष्ठान उंब्रज सोबत जोडले जाउन उंब्रज, उंब्रज परिसर आणि कराड उत्तर भागात समाजासाठी कार्य करा. आपल्या सहकार्याने समाजात सकारात्मक बदल घडवूया.</p>
+      <p class="mr">श्री शिव योद्धा प्रतिष्ठान उंब्रज सोबत जोडले जाऊन उंब्रज, उंब्रज परिसर आणि कराड उत्तर भागात समाजासाठी कार्य करा. आपल्या सहकार्याने समाजात सकारात्मक बदल घडवूया.</p>
     </div>
     <div class="form-card">
-      <form onsubmit="handleVolunteer(event)">
+      <form id="volunteerForm">
         <div class="form-grid">
           <div class="form-group">
             <label for="vname">पूर्ण नाव | Full Name *</label>
@@ -58,7 +69,7 @@
           </div>
           <div class="form-group">
             <label for="vmobile">भ्रमणध्वनी | Mobile Number *</label>
-            <input type="tel" id="vmobile" name="mobile" placeholder="10-अंकी क्रमांक" required autocomplete="tel" />
+            <input type="tel" id="vmobile" name="mobile" placeholder="10-अंकी क्रमांक" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" title="10-अंकी मोबाईल क्रमांक | 10-digit mobile number" autocomplete="tel" />
           </div>
           <div class="form-group">
             <label for="vemail">ई-मेल | Email</label>
@@ -104,7 +115,8 @@
           </div>
         </div>
         <div class="form-submit">
-          <button type="submit" class="btn-primary">नोंदणी करा | Submit Registration</button>
+          <button type="submit" class="btn-primary">ई-मेलने नोंदणी पाठवा | Send Registration by Email</button>
+          <p class="form-status" id="volunteerStatus" role="status" hidden></p>
         </div>
       </form>
     </div>
@@ -123,7 +135,7 @@
       <p>Darpan ID: MH/2024/0464571</p>
       <p><a href="tel:+919881443524">+91 98814 43524</a> | <a href="tel:+919921637554">+91 99216 37554</a></p>
       <p><a href="mailto:shivyodhapratishthan@gmail.com">shivyodhapratishthan@gmail.com</a></p>
-      <p><a href="https://www.instagram.com/shri_shivyodha_pratishthan_/" target="_blank" rel="noopener noreferrer">Instagram</a> | <a href="https://chat.whatsapp.com/KkNAqIU5TzjL2SUZFgYP8u" target="_blank" rel="noopener noreferrer">WhatsApp Community</a></p>
+      <div class="footer-social"><a href="https://www.instagram.com/shri_shivyodha_pratishthan_/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a><a href="https://chat.whatsapp.com/KkNAqIU5TzjL2SUZFgYP8u" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp Community</a></div>
     </div>
     <div class="footer-col">
       <h4>त्वरित दुवे | Quick Links</h4>
@@ -149,6 +161,7 @@
       <h4>सहभागी व्हा | Get Involved</h4>
       <ul>
         <li><a href="donate.html">देणगी द्या</a></li>
+        <li><a href="volunteer.html">स्वयंसेवक व्हा</a></li>
         <li><a href="contact.html">संपर्क करा</a></li>
         <li><a href="samiti.html">समिती</a></li>
       </ul>
@@ -158,12 +171,28 @@
     <p>&copy; 2026 श्री शिव योद्धा प्रतिष्ठान, उंब्रज. सर्व हक्क राखीव. | All Rights Reserved.</p>
   </div>
 </footer>
+
+<a class="wa-float" href="https://chat.whatsapp.com/KkNAqIU5TzjL2SUZFgYP8u" target="_blank" rel="noopener noreferrer" aria-label="Join our WhatsApp community"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
 <script>
-  function handleVolunteer(e) {
+  // There is no server behind this site, so the form opens a ready-to-send email.
+  document.getElementById('volunteerForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    alert('तुमची नोंदणी यशस्वीरित्या स्वीकारली गेली! \nYour registration has been received. We will contact you soon. \nधन्यवाद!');
-    e.target.reset();
-  }
+    const lines = [];
+    this.querySelectorAll('input, select, textarea').forEach(field => {
+      const value = field.tagName === 'SELECT'
+        ? (field.value && field.options[field.selectedIndex].text)
+        : field.value.trim();
+      if (value) lines.push(field.labels[0].textContent.replace(' *', '') + ': ' + value);
+    });
+    const subject = 'स्वयंसेवक नोंदणी | Volunteer Registration - ' + this.elements.name.value.trim();
+    const status = document.getElementById('volunteerStatus');
+    status.hidden = false;
+    status.innerHTML = 'तुमचे ई-मेल अ‍ॅप उघडेल. नोंदणी पूर्ण करण्यासाठी ई-मेल <strong>पाठवा</strong>.<br/>' +
+      'Your email app will open. Press <strong>Send</strong> there to complete your registration.<br/>' +
+      'ई-मेल उघडला नाही? | Did not open? <a href="tel:+919881443524">+91 98814 43524</a>';
+    window.location.href = 'mailto:shivyodhapratishthan@gmail.com?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\r\n'));
+  });
 </script>
 </body>
 </html>
