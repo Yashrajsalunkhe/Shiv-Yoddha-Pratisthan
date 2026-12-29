@@ -686,7 +686,7 @@ p:last-child { margin-bottom: 0; }
   pointer-events: none;
 }
 .leader-avatar {
-  width: 74px; height: 74px; flex-shrink: 0;
+  width: 92px; height: 92px; flex-shrink: 0;
   border-radius: 50%; overflow: hidden;
   border: 3px solid var(--gold);
   background: var(--stone-dark);
@@ -995,7 +995,7 @@ p:last-child { margin-bottom: 0; }
 }
 .member-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .member-avatar {
-  width: 92px; height: 92px; border-radius: 50%;
+  width: 124px; height: 124px; border-radius: 50%;
   overflow: hidden; margin: 0 auto 14px;
   border: 3px solid var(--gold); background: var(--stone);
   box-shadow: 0 0 10px rgba(201,151,30,0.3);
