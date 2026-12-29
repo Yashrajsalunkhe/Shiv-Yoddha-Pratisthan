@@ -848,7 +848,7 @@ p:last-child { margin-bottom: 0; }
    CONTACT CAPTION / PAGE
 =========================== */
 .contact-caption { background: var(--cream-dark); }
-.contact-cta-btn { text-align: center; margin-top: 24px; }
+.contact-cta-btn { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 24px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 8px; }
 .contact-info h3, .contact-form-block h3 { font-family: 'Tiro Devanagari Marathi', serif; color: var(--saffron); font-size: 1.2rem; margin-bottom: 16px; }
 .contact-info p { margin-bottom: 10px; font-size: 0.95rem; color: var(--text-dark); }
