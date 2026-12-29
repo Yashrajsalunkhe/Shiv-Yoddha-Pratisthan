@@ -814,7 +814,7 @@ p:last-child { margin-bottom: 0; }
 .qr-box { width: 230px; height: 230px; background: var(--white); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; padding: 8px; border: 2px solid var(--gold); overflow: hidden; }
 .qr-box img { width: 100%; height: 100%; object-fit: contain; }
 .upi-id { color: var(--gold-light); margin-bottom: 20px; font-size: 0.9rem; }
-.upi-id strong { color: var(--white); }
+.upi-id strong { color: var(--white); overflow-wrap: anywhere; }
 
 /* ===========================
    VOLUNTEER CTA  — Maratha call-to-arms
