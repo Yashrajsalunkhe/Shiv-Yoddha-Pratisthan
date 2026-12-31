@@ -39,4 +39,23 @@
       setTimeout(() => { btn.innerHTML = icon; }, 1800);
     });
   });
+
+  // Stats count up when they scroll into view (the real number stays in the HTML)
+  const nums = document.querySelectorAll('.stat-num');
+  if (nums.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      io.unobserve(target);
+      const text = target.textContent, end = parseInt(text, 10), suffix = text.replace(/^\d+/, '');
+      if (!end) return;
+      const start = performance.now();
+      const tick = now => {
+        const t = Math.min((now - start) / 1400, 1);
+        target.textContent = t < 1 ? Math.round(end * (1 - Math.pow(1 - t, 3))) + suffix : text;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }), { threshold: 0.4 });
+    nums.forEach(n => io.observe(n));
+  }
 })();

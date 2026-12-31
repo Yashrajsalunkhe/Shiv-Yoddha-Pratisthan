@@ -13,31 +13,50 @@
   <link rel="icon" type="image/jpeg" href="images/logo-256.jpg" />
   <link rel="apple-touch-icon" href="images/logo-256.jpg" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/fort-theme.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Cinzel:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="js/main.js" defer></script>
+  <script>
+    // Fort gates open once per visit; skipped for people who prefer less motion
+    try {
+      if (!sessionStorage.gateOpened && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.gateOpened = '1';
+        document.documentElement.classList.add('gate');
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
 <!-- ====== BANNER ====== -->
 <div class="top-banner">
-  <div class="banner-title">
-          <div class="banner-meta">रजि. नं.: ई-२१८९/सातारा &nbsp;|&nbsp; PAN: AAYTS3905L &nbsp;|&nbsp; Provisional 80G: AAYTS3905LF20231 &nbsp;|&nbsp; Darpan ID: MH/2024/0464571</div>
-          <div class="banner-headline">
-        <div class="banner-logo"> <img src="images/logo-256.jpg" alt="Shri Shiv Yoddha Pratisthan Logo" /> </div>
+  <div class="banner-strip">
+    <div class="banner-meta">रजि. नं.: ई-२१८९/सातारा &nbsp;|&nbsp; PAN: AAYTS3905L &nbsp;|&nbsp; Provisional 80G: AAYTS3905LF20231 &nbsp;|&nbsp; Darpan ID: MH/2024/0464571</div>
+    <div class="banner-contact">हॉटेल माणिकशेजारी, उंब्रज, ता. कराड जि. सातारा ४१५ १०९ &nbsp;|&nbsp; मो. <a href="tel:+919881443524">९८८१४४३५२४</a> / <a href="tel:+919921637554">९९२१६३७५५४</a></div>
+  </div>
+  <div class="banner-main">
+    <a class="banner-headline" href="index.html">
+      <span class="banner-logo"><img src="images/logo-256.jpg" alt="" width="256" height="256" /></span>
+      <div class="banner-title">
         <h1>श्री शिव योद्धा प्रतिष्ठान, उंब्रज</h1>
+        <span class="banner-sub" lang="en">Shri Shiv Yoddha Pratisthan, Umbraj &nbsp;|&nbsp; Est. 2019</span>
       </div>
-
-    <span class="banner-sub">Shri Shiv Yoddha Pratisthan, Umbraj &nbsp;|&nbsp; Est. 2019</span>
-      <div class="banner-contact">हॉटेल माणिकशेजारी, उंब्रज, ता. कराड जि. सातारा ४१५ १०९ &nbsp;|&nbsp; मो. <a href="tel:+919881443524">९८८१४४३५२४</a> / <a href="tel:+919921637554">९९२१६३७५५४</a></div>
+    </a>
+    <div class="banner-actions">
+      <a class="btn-secondary" href="volunteer.html">स्वयंसेवक व्हा</a>
+      <a class="btn-primary" href="donate.html"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> देणगी द्या</a>
+    </div>
   </div>
 </div>
+
 
 <!-- ====== NAV ====== -->
 <nav class="main-nav" aria-label="मुख्य मेनू | Main menu">
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i> मेनू | Menu</button>
+  <a class="nav-donate" href="donate.html">देणगी द्या</a>
   <ul id="mainMenu">
     <li><a href="index.html" class="active" aria-current="page">मुख्य पान</a></li>
     <li><a href="parichay.html">परिचय</a></li>
@@ -53,7 +72,15 @@
 
 <!-- ====== HERO ====== -->
 <section class="hero-section" id="home">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-scene" aria-hidden="true">
+    <div class="hero-rays"></div>
+    <div class="hero-sun"></div>
+    <div class="hero-ridges"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-flag b"></div>
+    <div class="hero-flag a"></div>
+    <i class="hero-ember" style="left:38%;animation-delay:0s"></i><i class="hero-ember" style="left:47%;animation-delay:3.1s"></i><i class="hero-ember" style="left:55%;animation-delay:1.4s"></i><i class="hero-ember" style="left:63%;animation-delay:5s"></i><i class="hero-ember" style="left:72%;animation-delay:2.2s"></i><i class="hero-ember" style="left:80%;animation-delay:4.2s"></i><i class="hero-ember" style="left:88%;animation-delay:0.8s"></i><i class="hero-ember" style="left:95%;animation-delay:3.6s"></i>
+  </div>
   <div class="hero-content">
     <div class="hero-badge">स्थापना २०१९ &nbsp;|&nbsp; Est. 2019</div>
     <h2>श्री शिव योद्धा प्रतिष्ठान, उंब्रज</h2>
@@ -211,7 +238,7 @@
 <!-- ====== ABOUT ====== -->
 <section class="section about-section" id="about">
   <div class="container">
-    <h2 class="section-title">आमच्याबद्दल | About Us</h2>
+    <h2 class="section-title">आमच्याबद्दल <span class="title-en" lang="en">About Us</span></h2>
     <div class="bilingual-block">
       <div class="lang-block lang-en">
         <span class="lang-tag">English</span>
@@ -234,7 +261,7 @@
 <!-- ====== MISSION & VISION ====== -->
 <section class="section mv-section" id="mission">
   <div class="container">
-    <h2 class="section-title">ध्येय आणि दृष्टिकोन | Mission &amp; Vision</h2>
+    <h2 class="section-title">ध्येय आणि दृष्टिकोन <span class="title-en" lang="en">Mission &amp; Vision</span></h2>
     <div class="mv-grid">
       <div class="mv-card">
         <div class="mv-icon"><i class="fa-solid fa-bullseye"></i></div>
@@ -267,7 +294,7 @@
 <!-- ====== ACTIVITIES ====== -->
 <section class="section activities-section" id="activities">
   <div class="container">
-    <h2 class="section-title">आमचे प्रमुख उपक्रम | Our Major Activities</h2>
+    <h2 class="section-title">आमचे प्रमुख उपक्रम <span class="title-en" lang="en">Our Major Activities</span></h2>
     <div class="activities-grid">
 
       <div class="activity-card">
@@ -350,7 +377,7 @@
 <!-- ====== ACHIEVEMENTS ====== -->
 <section class="achievements-section" id="achievements">
   <div class="container">
-    <h2 class="section-title light">उपलब्धी | Achievements</h2>
+    <h2 class="section-title light">उपलब्धी <span class="title-en" lang="en">Achievements</span></h2>
     <div class="achievements-grid">
       <div class="achievement-item">
         <div class="ach-icon"><i class="fa-solid fa-trophy"></i></div>
@@ -389,7 +416,7 @@
 <!-- ====== NEW INITIATIVES ====== -->
 <section class="section initiatives-section" id="new-initiatives">
   <div class="container">
-    <h2 class="section-title">नवीन उपक्रम | Recent Initiatives</h2>
+    <h2 class="section-title">नवीन उपक्रम <span class="title-en" lang="en">Recent Initiatives</span></h2>
     <div class="initiatives-grid">
       <article class="initiative-card">
         <div class="initiative-icon"><i class="fa-solid fa-eye"></i></div>
@@ -416,8 +443,8 @@
 <!-- ====== LEADERSHIP MESSAGES ====== -->
 <section class="section leadership-section" id="leadership">
   <div class="container">
-    <h2 class="section-title">नेतृत्व संदेश | Leadership Messages</h2>
-    <div class="leadership-grid">
+    <h2 class="section-title">नेतृत्व संदेश <span class="title-en" lang="en">Leadership Messages</span></h2>
+    <div class="leadership-grid leadership-preview">
 
       <!-- FOUNDER -->
       <div class="leader-card">
@@ -521,7 +548,7 @@
 <!-- ====== WHY CHOOSE US ====== -->
 <section class="section why-section" id="why">
   <div class="container">
-    <h2 class="section-title">आम्हालाच का निवडावे | Why Choose Our NGO</h2>
+    <h2 class="section-title">आम्हालाच का निवडावे <span class="title-en" lang="en">Why Choose Our NGO</span></h2>
     <div class="why-intro">
       <p class="en">Our major activities are directly aligned with our purpose — every initiative we run is designed to create measurable, lasting change for society.</p>
       <p class="mr">आमचे प्रमुख उपक्रम आमच्या उद्देशाशी थेट सुसंगत आहेत — प्रत्येक उपक्रम समाजात मोजमाप करण्यायोग्य आणि टिकाऊ बदल घडवण्यासाठी राबविला जात आहे.</p>
@@ -582,7 +609,7 @@
 <!-- ====== DONATION ====== -->
 <section class="donation-section" id="donate">
   <div class="container">
-    <h2 class="section-title light">देणगी विभाग | Support Our Mission</h2>
+    <h2 class="section-title light">देणगी विभाग <span class="title-en" lang="en">Support Our Mission</span></h2>
     <div class="donate-intro bilingual-stacked" style="text-align:center; margin-bottom:36px;">
       <p class="en">Shri Shiv Yoddha Pratisthan, Umbraj works continuously for social welfare through healthcare services, educational initiatives, and community development programs. Your support helps us organize free health camps, cataract surgeries, educational support, and other vital social initiatives for the underprivileged. Every contribution plays an important role in helping us expand our efforts and reach more people in need.</p>
       <p class="mr">श्री शिव योद्धा प्रतिष्ठान, उंब्रज ही संस्था उंब्रज, उंब्रज परिसर आणि कराड उत्तर भागात आरोग्य सेवा, शिक्षण आणि सामाजिक विकासासाठी सातत्याने कार्य करत आहे. आपल्या सहकार्याने आणि देणगीमुळे आम्हाला मोफत आरोग्य शिबिरे, मोतीबिंदू ऑपरेशन आणि विविध सामाजिक सेवा कार्यक्रम राबविणे शक्य होते. प्रत्येक देणगी ही समाजासाठी सकारात्मक बदल घडविण्यात महत्त्वाची भूमिका बजावते.</p>
@@ -614,7 +641,7 @@
 <section class="section volunteer-cta" id="volunteer">
   <div class="container">
     <div class="cta-box">
-      <h2>आमच्यासोबत जोडले जा | Join Us as Volunteer</h2>
+      <h2>आमच्यासोबत जोडले जा <span class="title-en" lang="en">Join Us as Volunteer</span></h2>
       <div class="bilingual-stacked">
         <p class="en">Become a part of Shri Shiv Yoddha Pratisthan Umbraj and contribute towards building a stronger and healthier society in Umbraj surrounding villages and Karad North region. Together we can bring positive change.</p>
         <p class="mr">श्री शिव योद्धा प्रतिष्ठान उंब्रज सोबत जोडले जाऊन उंब्रज, उंब्रज परिसर आणि कराड उत्तर भागात समाजासाठी कार्य करा. आपल्या सहकार्याने समाजात सकारात्मक बदल घडवूया.</p>
@@ -627,7 +654,7 @@
 <!-- ====== CONTACT CAPTION ====== -->
 <section class="section contact-caption" id="contactsec">
   <div class="container">
-    <h2 class="section-title">संपर्क | Contact Us</h2>
+    <h2 class="section-title">संपर्क <span class="title-en" lang="en">Contact Us</span></h2>
     <div class="bilingual-stacked center-text" style="max-width:760px; margin:0 auto 24px;">
       <p class="en">For participation, support, or more information about our initiatives in Umbraj, Umbraj surrounding areas, and Karad North region, feel free to contact Shri Shiv Yoddha Pratisthan Umbraj.</p>
       <p class="mr">उंब्रज, उंब्रज परिसर आणि कराड उत्तर भागातील आमच्या उपक्रमांबद्दल अधिक माहिती किंवा सहकार्य करण्यासाठी श्री शिव योद्धा प्रतिष्ठान उंब्रज यांच्याशी संपर्क साधा.</p>
